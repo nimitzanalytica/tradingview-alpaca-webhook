@@ -225,20 +225,19 @@ def webhook_ready_set_go(token):
 
 @app.route('/health', methods=['GET'])
 def health():
-    clock      = api_d.get_clock()
-    positions  = api_d.list_positions()
+    # Public: reports server status only, no account data
+    clock = api_d.get_clock()
     return jsonify({
         "status":              "ok",
         "timestamp":           datetime.now().isoformat(),
-        "market_open":         clock.is_open,
-        "account_d_positions": len(positions),
-        "max_positions":       MAX_POSITIONS,
-        "rsg_pending_symbols": list(rsg_pending_symbols)
+        "market_open":         clock.is_open
     })
 
 
-@app.route('/positions', methods=['GET'])
-def positions():
+@app.route('/positions/<token>', methods=['GET'])
+def positions(token):
+    if token != WEBHOOK_SECRET:
+        return jsonify({"error": "Unauthorized"}), 401
     try:
         def fmt(p):
             return {
@@ -258,8 +257,10 @@ def positions():
         return jsonify({"error": str(e)}), 500
 
 
-@app.route('/pending', methods=['GET'])
-def pending():
+@app.route('/pending/<token>', methods=['GET'])
+def pending(token):
+    if token != WEBHOOK_SECRET:
+        return jsonify({"error": "Unauthorized"}), 401
     return jsonify({
         "ready_set_go_d": list(rsg_pending_symbols)
     })
