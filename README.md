@@ -1,6 +1,6 @@
 # TradingView → Alpaca Webhook Server
 
-A production-ready Flask webhook server that receives **TradingView Pine Script alerts** and automatically places bracket orders on **Alpaca** using the **Ready/Set/Go** entry strategy.
+A Flask webhook server that receives **TradingView Pine Script alerts** and automatically places bracket orders on **Alpaca** using the **Ready/Set/Go** entry strategy.
 
 ## Strategy Overview
 
@@ -50,9 +50,9 @@ TradingView Pine Script
 | Method | Endpoint | Description |
 |---|---|---|
 | `POST` | `/webhook/ready-set-go/<token>` | Receive TradingView alert and place bracket order |
-| `GET` | `/health` | Server status, market hours, open positions |
-| `GET` | `/positions` | Current open positions with P&L |
-| `GET` | `/pending` | Symbols currently being processed |
+| `GET` | `/health` | Server status and market hours |
+| `GET` | `/positions/<token>` | Current open positions with P&L |
+| `GET` | `/pending/<token>` | Symbols currently being processed |
 
 ## Setup
 
@@ -82,7 +82,7 @@ cp .env.example .env
 
 ```bash
 # Terminal 1 — start the Flask server
-python webhook_server_rsg.py
+python Webhook_Server_RSG_Github.py
 
 # Terminal 2 — expose it to the internet
 ngrok http 5000
@@ -123,7 +123,7 @@ WEBHOOK_SECRET=your_secret_token
 
 ## Configuration
 
-All strategy parameters are at the top of `webhook_server_rsg.py`:
+All strategy parameters are at the top of `Webhook_Server_RSG_Github.py`:
 
 | Parameter | Default | Description |
 |---|---|---|
